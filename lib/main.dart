@@ -132,18 +132,18 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-  void on_create() {
+  Future<void> on_create() async {
     data.add({
       "id": DateTime.now().millisecondsSinceEpoch,
       "title": "New ${DateTime.now().millisecondsSinceEpoch}",
     });
-    box.put("tasks", data);
+    await box.put("tasks", data);
     setState(() {});
   }
 
-  void on_delete(id) {
+  Future<void> on_delete(id) async {
     data.removeWhere((e) => e["id"] == id);
-    box.put("tasks", data);
+    await box.put("tasks", data);
     setState(() {});
   }
 
@@ -161,13 +161,13 @@ class _MyHomePageState extends State<MyHomePage> {
     setState(() {});
   }
 
-  void on_save() {
+  Future<void> on_save() async {
     
     update_title = controller_title?.text;
 
     data.where((e) => e["id"] == update_id).first["title"] = update_title;
     
-    box.put("tasks", data);
+    await box.put("tasks", data);
 
     update_id = null;
 
